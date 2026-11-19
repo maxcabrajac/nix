@@ -4,7 +4,7 @@
 		cfgDir = "${config.xdg.configHome}/jj";
 	in lib.mkIf cfg.enable {
 			home.file = lib.mkIf (cfg.settings != {})  {
-				"${cfgDir}/config.toml".target = "${cfgDir}/conf.d/hm-managed.toml";
+				"${cfgDir}/config.toml".target = lib.mkForce "${cfgDir}/conf.d/hm-managed.toml";
 			};
 
 			xdg.configFile.jujutsu-dynamic-fish-completions = {
