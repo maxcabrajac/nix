@@ -1,8 +1,9 @@
 { lib, ... }: {
-	hm.git-manager = { pkgs, config, ... }: let
+	hm.base = { pkgs, config, ... }: let
 		cfg = config.programs.git-manager;
 	in {
 		options.programs.git-manager = {
+			enable = lib.mkEnableOption "git-manager";
 			cloner = lib.mkOption {
 				type = lib.types.str;
 			};
