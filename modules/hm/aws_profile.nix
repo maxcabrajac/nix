@@ -1,13 +1,20 @@
 { lib, ... }: {
-	hm.aws_profile = { config, pkgs, withSystem, ... }: {
-		options.programs.awscli.aws_profile.filters = lib.mkOption {
-			type = lib.types.uniq <| lib.types.listOf lib.types.str;
-			default = [];
+	hm.base = { config, withSystem, ... }: let
+		cfg = config.programs.awscli;
+	in {
+		options.programs.awscli.aws_profile = {
+			enable = lib.mkEnableOption "" // {
+				default = cfg.enable;
+			};
+
+			filters = lib.mkOption {
+				type = lib.types.uniq <| lib.types.listOf lib.types.str;
+				default = [];
+			};
 		};
 
-		config = {
+		config = lib.mkIf cfg.aws_profile.enable {
 			programs.fish.functions.aws_profile = let
-				cfg = config.programs.awscli;
 				aws = lib.getExe cfg.package;
 				fzff = lib.getExe withSystem.packages.fzf-funnel;
 			in {

@@ -5,8 +5,6 @@
 		{ pkgs, ... }: {
 			imports = [
 				config.user.max
-				config.hm.aws
-				config.hm.aws_profile
 			];
 			targets.genericLinux = enable;
 			terminal = enable;
