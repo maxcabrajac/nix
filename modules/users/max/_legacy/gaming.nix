@@ -15,5 +15,10 @@
 			bookmark = "hanabi.github.io/learning-path#level-summary";
 			search_engine = "hanabi.github.io/level-%%";
 		}
+		{
+			alias = "fwf";
+			name = "Fireworks";
+			bookmark = "play.fireworks-with-friends.com";
+		}
 	];
 }
