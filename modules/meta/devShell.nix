@@ -21,7 +21,7 @@
 				dix
 				sops
 				jq
-				ssh-to-age
+				age
 			];
 			commands = namedList (injectKeys "category" {
 				"[OS]" = {
@@ -48,7 +48,7 @@
 				};
 				"[general commands]" = {
 					update.command = "cd $PRJ_ROOT && nix flake update";
-					sops-init.command = ''
+					sops-init.command = /* bash */ ''
 						# TODO: refactor this out of here.
 						export PATH=$(nix build --print-out-paths $PRJ_ROOT#inputs.nixpkgs.legacyPackages.x86_64-linux.bitwarden-cli)/bin:$PATH
 
@@ -59,21 +59,27 @@
 
 						SECRET_NAME="sops-nix age"
 
-						function query() {
-							jq --arg name "$SECRET_NAME" "$@"
-						}
+						KEY="$(
+							bw list items --search "$SECRET_NAME" \
+							| jq --arg name "$SECRET_NAME" 'map(select(.name == $name))'
+						)"
 
-						KEY="$(bw list items --search "$SECRET_NAME" | query 'map(select(.name == $name))')"
-						if $(echo "$KEY" | query 'length == 0'); then
-							echo "No key on bitwarden"
-							exit 1
-						fi
-						KEY="$(echo "$KEY" | query '.[0].sshKey')"
+						case "$(echo "$KEY" | jq -r 'length')" in
+							0)
+								# TODO: Create a key automatically
+								echo "No key on bitwarden"
+								exit 1
+							;;
+							1)
+								echo "Key found"
+								KEY="$(echo "$KEY" | jq -r '.[0].notes')"
+							;;
+							*)
+								echo "Multiple bitwarden secrets named \"$SECRET_NAME\""
+							;;
+						esac
 
-						PK="$(echo "$KEY" | query -r '.privateKey')"
-						PUB="$(echo "$KEY" | query -r '.publicKey')"
-
-						AGE_PK=$(echo "$PK" | ssh-to-age -private-key)
+						AGE_PK="$(echo "$KEY" | grep "AGE-SECRET-KEY-")"
 						OUT="$HOME/.config/sops/age/keys.txt"
 						mkdir -p "$(dirname "$OUT")"
 						touch "$OUT"
@@ -81,7 +87,7 @@
 							echo "$AGE_PK" >> "$OUT"
 						fi
 						echo Your pub key is:
-						echo "$PUB" | ssh-to-age
+						echo $AGE_PK | age-keygen -y
 					'';
 				};
 			});
