@@ -13,5 +13,15 @@
 			source = ./id_ed25519.pub;
 			target = ".ssh/id_ed25519.pub";
 		};
+		secretFiles.sshPrivPQ = {
+			enable = config.sshKey;
+			src = ./id_mldsa44_ed25519;
+			dest = "${config.home.homeDirectory}/.ssh/id_mldsa44_ed25519";
+		};
+		home.file.sshPubPQ = {
+			enable = config.sshKey;
+			source = ./id_mldsa44_ed25519.pub;
+			target = ".ssh/id_mldsa44_ed25519.pub";
+		};
 	};
 }
