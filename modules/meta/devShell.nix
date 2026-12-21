@@ -50,7 +50,7 @@
 					update.command = "cd $PRJ_ROOT && nix flake update";
 					sops-init.command = /* bash */ ''
 						# TODO: refactor this out of here.
-						export PATH=$(nix build --print-out-paths $PRJ_ROOT#inputs.nixpkgs.legacyPackages.x86_64-linux.bitwarden-cli)/bin:$PATH
+						export PATH=$(nix build --no-link --print-out-paths $PRJ_ROOT#inputs.nixpkgs.legacyPackages.x86_64-linux.bitwarden-cli)/bin:$PATH
 
 						if ! [ -n "''${BW_SESSION+is_set}" ]; then
 							export BW_SESSION="$(bw login --raw || bw unlock --raw)"
