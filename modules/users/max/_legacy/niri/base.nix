@@ -104,12 +104,11 @@ in {
 
 				"Mod+Z".action.maximize-column = {};
 				"Mod+Alt+Z".action.fullscreen-window = {};
-				"Mod+X".action.toggle-column-tabbed-display = {};
+				"Mod+T".action.toggle-column-tabbed-display = {};
 
-				"Mod+V".action.toggle-window-floating = {};
-				"Mod+Shift+V".action.switch-focus-between-floating-and-tiling = {};
+				"Mod+F".action.toggle-window-floating = {};
+				"Mod+Shift+F".action.switch-focus-between-floating-and-tiling = {};
 
-				"Mod+F4".action.screenshot = {};
 				"Print".action.screenshot = {};
 			};
 		};
