@@ -28,7 +28,7 @@
 				} |> lib.filterAttrs (_: v: v != null);
 				text = builtins.readFile ./script.sh;
 			};
-		in {
+		in lib.mkIf cfg.enable {
 			home.packages = [gm];
 			programs.fish.functions.${cfg.name} = {
 				body = ''
