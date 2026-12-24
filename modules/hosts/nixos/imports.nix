@@ -1,6 +1,6 @@
 { config, ... }: {
-	host.nixos.imports = [
-		config.resolvedAspects.gui.os
+	aspects.nixos.imports = with config.aspects; [
+		gui
 	];
 }
 

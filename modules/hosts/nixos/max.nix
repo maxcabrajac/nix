@@ -1,5 +1,5 @@
 { config, ... }: {
-	host.nixos.humans.max = {
+	aspects.nixos.os.humans.max = {
 		os = {
 			extraGroups = [
 				"wheel"

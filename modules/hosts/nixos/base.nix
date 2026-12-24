@@ -1,5 +1,6 @@
 {
-	host.nixos = { pkgs, ... }: {
+	aspects.nixos.build.os = true;
+	aspects.nixos.os = { pkgs, ... }: {
 		boot.loader = {
 			systemd-boot.enable = true;
 			efi.canTouchEfiVariables = true;
