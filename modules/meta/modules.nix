@@ -1,6 +1,5 @@
 { config, lib, mkModuleAttrsOption, ... }: let
 	moduleSystems = {
-		hm = {};
 		host = { imports = [ config.resolvedAspects.base.os ]; };
 		user = { imports = [ config.resolvedAspects.base.hm ]; };
 		nvf = {};
