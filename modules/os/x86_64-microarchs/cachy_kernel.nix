@@ -1,5 +1,5 @@
 { inputs, lib, ... }: {
-	os.x86_64 = { config, pkgs, ... }: let
+	aspects.base.os = { config, pkgs, ... }: let
 		cfg = config.cachyKernel;
 		boolOpt = default: lib.mkEnableOption "" // { inherit default; };
 	in {

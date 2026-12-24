@@ -1,11 +1,10 @@
 { inputs, lib, ... }: {
 	# Make non-steam launchers inherit protons
 	aspects.base.hm = inputs.nix-gaming-edge.homeModules.steam-compat-tools;
-
-	os.x86_64 = { config, ... }: {
+	aspects.base.os = { config, pkgs, ... }: {
 		options.cachyProton = {
 			enable = lib.mkEnableOption "" // {
-				default = true;
+				default = pkgs.stdenv.hostPlatform.isx86_64;
 			};
 			microarch = lib.mkOption {
 				type = lib.types.str;
