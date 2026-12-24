@@ -1,5 +1,5 @@
 { lib, ... }: {
-	os.base = { config, ... }: let
+	aspects.base.os = { config, ... }: let
 		t = lib.types;
 		cfg = config.monitors;
 	in {

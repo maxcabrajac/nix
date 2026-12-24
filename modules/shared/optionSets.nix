@@ -22,7 +22,7 @@ in {
 	};
 
 	# Inject os options from host
-	os.base = { options, ... }: {
+	aspects.base.os = { options, ... }: {
 		home-manager.sharedModules = [{
 			optionSets.os = options;
 		}];

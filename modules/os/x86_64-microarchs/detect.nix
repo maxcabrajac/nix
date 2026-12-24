@@ -1,5 +1,5 @@
 { lib, ... }: {
-	os.base = { config, pkgs, ... }: {
+	aspects.base.os = { config, pkgs, ... }: {
 		options.hardware.cpu.x86.microarch = lib.mkOption {
 			type = lib.types.enum <| lib.attrNames lib.systems.architectures.features;
 			default = let

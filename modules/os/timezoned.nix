@@ -1,3 +1,3 @@
 {
-	os.base.services.automatic-timezoned.enable = true;
+	aspects.base.os.services.automatic-timezoned.enable = true;
 }

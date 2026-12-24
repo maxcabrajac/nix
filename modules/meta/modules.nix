@@ -2,7 +2,7 @@
 	moduleSystems = {
 		os = {};
 		hm = {};
-		host = { imports = [ config.os.base ]; };
+		host = { imports = [ config.aspects.base.os ]; };
 		user = { imports = [ config.hm.base ]; };
 		nvf = {};
 	};

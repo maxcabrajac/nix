@@ -10,7 +10,7 @@
 		};
 	};
 
-	os.base = { config, ... }: {
+	aspects.base.os = { config, ... }: {
 		nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system ({ pkgs, ... }: pkgs);
 	};
 }

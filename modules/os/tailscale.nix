@@ -1,5 +1,5 @@
 { lib, ... }: {
-	os.base = { config, ... }: let
+	aspects.base.os = { config, ... }: let
 		cfg = config.services.tailscale;
 	in {
 		services.tailscale.openFirewall = lib.mkDefault true;

@@ -1,5 +1,5 @@
 { lib, ... }: {
-	os.base = { config, pkgs, ... }: let
+	aspects.base.os = { config, pkgs, ... }: let
 		niriEnabledOnHm = config.lib.humans.hmConfigs
 			|> lib.any (lib.attrByPath [ "programs" "niri" "enable" ] false)
 		;

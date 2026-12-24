@@ -1,5 +1,5 @@
 {
-	os.base = { config, lib, ... }: let
+	aspects.base.os = { config, lib, ... }: let
 		cfg = config.hardware.nvidia;
 	in {
 		system.switch.inhibitors = lib.mkIf cfg.enabled {

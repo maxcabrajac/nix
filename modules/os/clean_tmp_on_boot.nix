@@ -1,3 +1,3 @@
 {
-	os.base.boot.tmp.cleanOnBoot = true;
+	aspects.base.os.boot.tmp.cleanOnBoot = true;
 }

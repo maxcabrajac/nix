@@ -1,5 +1,5 @@
 { lib, ... }: {
-	os.base.services.openssh = {
+	aspects.base.os.services.openssh = {
 		openFirewall = lib.mkDefault false;
 		settings = {
 			PasswordAuthentication = false;

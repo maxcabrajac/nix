@@ -1,5 +1,5 @@
 { lib, ... }: {
-	os.base = { config, ... }: {
+	aspects.base.os = { config, ... }: {
 		security.pam.services =
 			config.lib.humans.hmConfigs
 			|> lib.any (lib.attrByPath ["programs" "hyprlock" "enable"] false)

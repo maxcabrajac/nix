@@ -1,5 +1,5 @@
 { lib, ... }: {
-	os.base = {
+	aspects.base.os = {
 		networking.useDHCP = lib.mkDefault true;
 		services.resolved = {
 			enable = lib.mkDefault true;

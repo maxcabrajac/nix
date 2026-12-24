@@ -1,5 +1,5 @@
 { lib, ... }: {
-	os.base = { config, ... }: {
+	aspects.base.os = { config, ... }: {
 		nix.settings = {
 			experimental-features = [ "nix-command" "flakes" ];
 			trusted-users = [ "@wheel" ];

@@ -1,5 +1,5 @@
 { lib, ... }: {
-	os.base = { config, ... }: {
+	aspects.base.os = { config, ... }: {
 		options = {
 			humans = lib.mkOption {
 				type = with lib.types; attrsOf (submodule {

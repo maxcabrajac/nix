@@ -12,7 +12,7 @@ in {
 			text = builtins.readFile ./main.sh;
 		};
 
-	os.base = { config, pkgs, withSystem, ... }: let
+	aspects.base.os = { config, pkgs, withSystem, ... }: let
 		cfg = config.services.systemUpgrader;
 	in {
 		options.services.systemUpgrader = {
