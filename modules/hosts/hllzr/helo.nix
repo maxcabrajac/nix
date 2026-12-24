@@ -1,5 +1,5 @@
 { config, ... }: {
-	host.hllzr.humans.hellohelo = {
+	aspects.hllzr.os.humans.hellohelo = {
 		os = {
 			extraGroups = [
 				"wheel"

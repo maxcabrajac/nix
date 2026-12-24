@@ -1,5 +1,6 @@
 {
-	host.hllzr = {
+	aspects.hllzr.build.os = true;
+	aspects.hllzr.os = {
 		boot.loader = {
 			systemd-boot.enable = true;
 			efi.canTouchEfiVariables = true;
