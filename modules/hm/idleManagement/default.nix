@@ -1,7 +1,7 @@
 { lib, ... }: let
 	t = lib.types;
 in {
-	hm.base = { pkgs, config, ... }: let
+	aspects.base.hm = { pkgs, config, ... }: let
 		cfg = config.idleManagement;
 	in {
 		options.idleManagement = {

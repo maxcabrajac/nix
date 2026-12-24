@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { config, pkgs, ... }: let
+	aspects.base.hm = { config, pkgs, ... }: let
 		bins = pkgs |> lib.mapAttrs (_: lib.getExe);
 
 		cfgs = {

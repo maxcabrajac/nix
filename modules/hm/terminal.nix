@@ -1,6 +1,6 @@
 { lib, ... }: {
 	# TODO: ponder on this module. I feel weird about it
-	hm.base = { config, ... }: let
+	aspects.base.hm = { config, ... }: let
 		cfg = config.terminal;
 	in {
 		options.terminal = {

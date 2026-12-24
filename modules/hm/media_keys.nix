@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { pkgs, config, ... }: {
+	aspects.base.hm = { pkgs, config, ... }: {
 		global.keybinds = let
 			playerctl = lib.getExe pkgs.playerctl;
 			binds = {

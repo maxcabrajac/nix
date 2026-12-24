@@ -3,7 +3,7 @@
 		os = {};
 		hm = {};
 		host = { imports = [ config.aspects.base.os ]; };
-		user = { imports = [ config.hm.base ]; };
+		user = { imports = [ config.aspects.base.hm ]; };
 		nvf = {};
 	};
 in {

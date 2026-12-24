@@ -1,7 +1,7 @@
 { lib, ... }: let
 	d = lib.mkDefault;
 in {
-	hm.base.programs.hyprlock.settings = {
+	aspects.base.hm.programs.hyprlock.settings = {
 		background = {
 			path = "screenshot";
 			blur_passes = 2;

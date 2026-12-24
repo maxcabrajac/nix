@@ -1,6 +1,6 @@
 { inputs, lib, ... }: {
 	# Make non-steam launchers inherit protons
-	hm.base = inputs.nix-gaming-edge.homeModules.steam-compat-tools;
+	aspects.base.hm = inputs.nix-gaming-edge.homeModules.steam-compat-tools;
 
 	os.x86_64 = { config, ... }: {
 		options.cachyProton = {

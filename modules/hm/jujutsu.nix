@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { config, pkgs, ... }: let
+	aspects.base.hm = { config, pkgs, ... }: let
 		cfg = config.programs.jujutsu;
 		cfgDir = "${config.xdg.configHome}/jj";
 	in lib.mkIf cfg.enable {

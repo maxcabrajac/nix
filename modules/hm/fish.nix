@@ -18,7 +18,7 @@
 			cdd
 		'';
 	};
-	hm.base = { config, pkgs, ... }: {
+	aspects.base.hm = { config, pkgs, ... }: {
 		xdg.configFile = lib.mkIf config.programs.fish.enable {
 			"fish/completions/nix.fish".source = "${pkgs.nix}/share/fish/vendor_completions.d/nix.fish";
 		};

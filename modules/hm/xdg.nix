@@ -1,3 +1,3 @@
 {
-	hm.base.xdg.enable = true;
+	aspects.base.hm.xdg.enable = true;
 }

@@ -1,6 +1,6 @@
 {
 	# TODO: Import hm lib into flake lib
-	hm.base = { config, lib, ... }: let
+	aspects.base.hm = { config, lib, ... }: let
 		cfg = config.targets.genericLinux.gpu;
 	in {
 		options.targets.genericLinux.gpu.sudo = lib.mkOption {

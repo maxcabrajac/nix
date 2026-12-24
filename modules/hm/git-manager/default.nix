@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { pkgs, config, ... }: let
+	aspects.base.hm = { pkgs, config, ... }: let
 		cfg = config.programs.git-manager;
 	in {
 		options.programs.git-manager = {

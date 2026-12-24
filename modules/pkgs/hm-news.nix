@@ -36,7 +36,7 @@
 			''
 		;
 
-	hm.base = { config, withSystem, ... }: {
+	aspects.base.hm = { config, withSystem, ... }: {
 		options.news = {
 			package = lib.mkOption {
 				type = lib.types.package;

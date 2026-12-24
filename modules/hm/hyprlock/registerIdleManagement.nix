@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { config, pkgs, ... }: let
+	aspects.base.hm = { config, pkgs, ... }: let
 		cfg = config.programs.hyprlock;
 	in {
 		idleManagement.locker = lib.mkIf cfg.enable <| lib.mkDefault <| (

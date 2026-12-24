@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { config, lib, ... }: with config.lib.niri.actions; let
+	aspects.base.hm = { config, lib, ... }: with config.lib.niri.actions; let
 		modTable = {
 			"M" = "Mod";
 			"S" = "Shift";

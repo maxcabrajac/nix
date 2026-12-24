@@ -1,5 +1,5 @@
 { lib, assertNoCollisions, ... }: {
-	hm.base = { pkgs, config, ... }: with lib; with types; let
+	aspects.base.hm = { pkgs, config, ... }: with lib; with types; let
 		cfg = config.web;
 		prependHttps = mapNullable (s:
 			if s |> hasInfix "://"

@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { config, withSystem, ... }: let
+	aspects.base.hm = { config, withSystem, ... }: let
 		cfg = config.programs.awscli;
 	in {
 		options.programs.awscli.aws_profile = {

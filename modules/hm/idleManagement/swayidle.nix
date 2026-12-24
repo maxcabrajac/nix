@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { config, ... }: let
+	aspects.base.hm = { config, ... }: let
 		cfg = config.idleManagement;
 	in {
 		services.swayidle = {

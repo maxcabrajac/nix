@@ -1,5 +1,5 @@
 { lib, inputs, ... }: {
-	hm.base = { config, ... }: let
+	aspects.base.hm = { config, ... }: let
 		inherit (lib) mkOption types;
 		inherit (types) attrsOf submodule nullOr;
 	in {

@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { config, pkgs, ... }: let
+	aspects.base.hm = { config, pkgs, ... }: let
 		cfg = config.programs.kubectl;
 		kubectxAsPlugins = pkgs.runCommandLocal "kubectx-as-plugin" {} /* bash */ ''
 			mkdir -p $out/bin

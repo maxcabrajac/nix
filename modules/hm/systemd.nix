@@ -1,3 +1,3 @@
 {
-	hm.base.systemd.user.enable = true;
+	aspects.base.hm.systemd.user.enable = true;
 }

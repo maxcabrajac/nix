@@ -1,5 +1,5 @@
 { inputs, lib, ... }: {
-	hm.base = {
+	aspects.base.hm = {
 		imports = [inputs.walker.homeManagerModules.default];
 		programs = {
 			elephant = {

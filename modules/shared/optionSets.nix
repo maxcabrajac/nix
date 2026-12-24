@@ -1,7 +1,7 @@
 { lib, ... }: let
 	t = lib.types;
 in {
-	hm.base = { options, ... }: {
+	aspects.base.hm = { options, ... }: {
 		options.optionSets = lib.mkOption {
 			type = t.attrsOf t.raw;
 			default = {};

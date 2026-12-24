@@ -7,6 +7,6 @@
 	};
 in {
 	aspects.base.os = mod;
-	hm.base = mod;
+	aspects.base.hm = mod;
 	nvf.base = mod;
 }

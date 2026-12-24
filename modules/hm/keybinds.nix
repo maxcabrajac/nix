@@ -1,5 +1,5 @@
 { lib, assertNoCollisions, ... }: {
-	hm.base = { config, pkgs, ... }: with lib; {
+	aspects.base.hm = { config, pkgs, ... }: with lib; {
 		options.global = let
 			keybind = { config, ... }: {
 				options = with types; {

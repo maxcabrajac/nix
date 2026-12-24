@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { config, pkgs, ... }: {
+	aspects.base.hm = { config, pkgs, ... }: {
 		programs.walker.config.providers.default = [ "menus:websearch" ];
 		programs.elephant.menus.websearch = {
 			Icon = "edit-find";

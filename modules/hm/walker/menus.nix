@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { config, pkgs, ... }: let
+	aspects.base.hm = { config, pkgs, ... }: let
 		opt = type: default: lib.mkOption {
 			inherit type default;
 		};

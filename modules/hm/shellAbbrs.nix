@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { config, ... }: {
+	aspects.base.hm = { config, ... }: {
 		options = {
 			home.shellAbbrs = lib.mkOption {
 				type = with lib.types; attrsOf str;

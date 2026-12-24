@@ -1,5 +1,5 @@
 { lib, ... }: {
-	hm.base = { pkgs, config, ... }: let
+	aspects.base.hm = { pkgs, config, ... }: let
 		awwwCfg = config.services.awww;
 		cfg = awwwCfg.rngLoop;
 	in {

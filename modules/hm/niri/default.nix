@@ -1,5 +1,5 @@
 { inputs, lib, ... }: {
-	hm.base = { pkgs, config, ... }: let
+	aspects.base.hm = { pkgs, config, ... }: let
 		cfg = config.programs.niri;
 	in {
 		imports = [
