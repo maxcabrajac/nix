@@ -19,12 +19,9 @@
 				bash.shellAliases.lfcd = "cd $(${lf} -print-last-dir)";
 				zsh.shellAliases.lfcd = "cd $(${lf} -print-last-dir)";
 			};
-
-		};
-	};
-	hm.termfilechooser = { config, ... }: {
-		xdg.portal.termfilechooser = lib.mkIf config.programs.lf.useAsXdgPortal {
-			cmd = "lf-wrapper.sh";
+			xdg.portal.termfilechooser = lib.mkIf config.programs.lf.useAsXdgPortal {
+				settings.cmd = "lf-wrapper.sh";
+			};
 		};
 	};
 }

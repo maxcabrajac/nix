@@ -1,17 +1,20 @@
 { lib, ... }: {
-	hm.termfilechooser = { config, pkgs, ... }: let
+	aspects.base.hm = { config, pkgs, ... }: let
 		cfg = config.xdg.portal.termfilechooser;
 	in {
-		options.xdg.portal.termfilechooser = lib.mkOption {
-			type = lib.types.attrs;
-			default = {};
+		options.xdg.portal.termfilechooser = {
+			enable = lib.mkEnableOption "";
+			settings = lib.mkOption {
+				type = lib.types.attrs;
+				default = {};
+			};
 		};
 
-		config = {
+		config = lib.mkIf cfg.enable {
 			# TODO: Add an assert for cfg != {}
 			xdg.portal = {
 				enable = true;
-				extraPortals = [pkgs.xdg-desktop-portal-termfilechooser];
+				extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
 				config.common = {
 					"org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
 				};
@@ -24,7 +27,7 @@
 					};
 				};
 			in
-				cfg
+				cfg.settings
 				|> lib.recursiveUpdate defaultConfig
 				|> (config: config // {
 					env = config.env or {}
