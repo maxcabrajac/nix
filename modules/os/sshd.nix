@@ -1,6 +1,9 @@
 { lib, ... }: {
-	os.base.services.openssh.settings = lib.mkDefault {
-		PasswordAuthentication = false;
-		KbdInteractiveAuthentication = false;
+	os.base.services.openssh = {
+		openFirewall = lib.mkDefault false;
+		settings = {
+			PasswordAuthentication = false;
+			KbdInteractiveAuthentication = false;
+		};
 	};
 }
