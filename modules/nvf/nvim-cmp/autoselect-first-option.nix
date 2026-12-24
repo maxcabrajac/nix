@@ -1,5 +1,5 @@
 { lib, ... }: {
-	nvf.base = { config, ... }: let
+	aspects.base.nvfDefaults = { config, ... }: let
 		inherit (lib.generators) mkLuaInline;
 		cfg = config.vim.autocomplete.nvim-cmp;
 	in {

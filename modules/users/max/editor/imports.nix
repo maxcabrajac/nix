@@ -1,3 +1,3 @@
 { config, ... }: {
-	nvf.max.imports = [ config.nvf.base ];
+	nvf.max.imports = [ config.aspects.base.nvfDefaults ];
 }

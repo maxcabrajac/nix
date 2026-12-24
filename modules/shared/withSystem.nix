@@ -8,5 +8,5 @@
 in {
 	aspects.base.os = mod;
 	aspects.base.hm = mod;
-	nvf.base = mod;
+	aspects.base.nvfDefaults = mod;
 }

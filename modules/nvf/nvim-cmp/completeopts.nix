@@ -1,5 +1,5 @@
 { lib, ... }: {
-	nvf.base = { config, ... }: let
+	aspects.base.nvfDefaults = { config, ... }: let
 		cfg = config.vim.autocomplete.nvim-cmp;
 	in {
 		options.vim.autocomplete.nvim-cmp.completeopt = lib.mkOption {

@@ -1,5 +1,5 @@
 {
-	nvf.base.vim = {
+	aspects.base.nvfDefaults.vim = {
 		lazy.plugins = {
 			undotree = {
 				package = "undotree";

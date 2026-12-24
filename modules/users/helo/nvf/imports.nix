@@ -1,5 +1,5 @@
 { config, ... }: {
 	nvf.helo.imports = [
-		config.nvf.base
+		config.aspects.base.nvfDefaults
 	];
 }

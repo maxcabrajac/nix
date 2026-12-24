@@ -1,5 +1,5 @@
 {
-	nvf.base = { pkgs, ... }: {
+	aspects.base.nvfDefaults = { pkgs, ... }: {
 		vim = {
 			debugMode = {
 				enable = false;
