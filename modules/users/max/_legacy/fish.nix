@@ -1,3 +1,7 @@
 {
-	programs.fish.enable = true;
+	programs.fish = {
+		enable = true;
+		autols = true;
+		keepDir = true;
+	};
 }
