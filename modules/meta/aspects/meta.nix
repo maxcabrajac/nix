@@ -5,15 +5,38 @@ in {
 		aspectType = lib.mkOption {
 			type = t.deferredModule;
 			default = {};
+			apply = m: {
+				key = "aspectType";
+				imports = [m];
+			};
 		};
 
 		aspects = lib.mkOption {
-			type = t.lazyAttrsOf <| t.submodule config.aspectType;
+			type = t.lazyAttrsOf <| t.deferredModuleWith {
+				staticModules = [ config.aspectType ];
+			};
+		};
+
+		resolvedAspects = lib.mkOption {
+			type = t.raw;
+			readOnly = true;
+			default =
+				config.aspects
+				|> lib.mapAttrs (name: m:
+					lib.evalModules {
+						modules = [
+							{ _module.args = { inherit name; }; }
+							m
+						];
+					}
+					|> (x: x.config)
+				)
+			;
 		};
 	};
 
 	config = {
-		flake = { inherit (config) aspects; };
+		flake.aspects = config.resolvedAspects;
 
 		aspectType = { name, ... }: {
 			_module.args.mkModule = rec {
