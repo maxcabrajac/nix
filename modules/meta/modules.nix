@@ -1,6 +1,5 @@
 { config, lib, mkModuleAttrsOption, ... }: let
 	moduleSystems = {
-		os = {};
 		hm = {};
 		host = { imports = [ config.aspects.base.os ]; };
 		user = { imports = [ config.aspects.base.hm ]; };
