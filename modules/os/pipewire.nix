@@ -1,5 +1,5 @@
 {
-	os.gui.services.pipewire = {
+	aspects.gui.os.services.pipewire = {
 		enable = true;
 		pulse.enable = true;
 	};

@@ -1,5 +1,5 @@
 {
-	os.gui = { pkgs, ... }: {
+	aspects.gui.os = { pkgs, ... }: {
 		fonts = {
 			enableDefaultPackages = true;
 			packages = with pkgs; [

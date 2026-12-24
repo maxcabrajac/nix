@@ -1,6 +1,6 @@
 { config, ... }: {
-	host.hllzr.imports = with config.os; [
-		gui
+	host.hllzr.imports = [
+		config.aspects.gui.os
 	];
 }
 
