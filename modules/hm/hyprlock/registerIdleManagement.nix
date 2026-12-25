@@ -4,7 +4,8 @@
 	in {
 		idleManagement.locker = lib.mkIf cfg.enable <| lib.mkDefault <| (
 			pkgs.writeShellScript "lock" ''
-				LOCK=''${XDG_RUNTIME_DIR:-/run/user/$(${lib.getExe' pkgs.coreutils "id"})}/hyprlock.lock
+				export PATH=${lib.makeBinPath [ pkgs.coreutils-full ]}:$PATH
+				LOCK=''${XDG_RUNTIME_DIR:-/run/user/$(id)}/hyprlock.lock
 				[ -f $LOCK ] && echo "hyprlock already running!" && exit
 				(
 					touch $LOCK
