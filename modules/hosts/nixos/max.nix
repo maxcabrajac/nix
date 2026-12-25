@@ -1,20 +1,25 @@
-{ config, ... }: {
-	aspects.nixos.os.humans.max = {
-		os = {
-			extraGroups = [
-				"wheel"
-				"docker"
-				"dialout"
-			];
-		};
-		hm = {
-			imports = [ config.user."max#home" ];
-			profiles = {
-				gui = true;
-				games = true;
-				social = true;
+{
+	aspects.nixos = { config, ... }: {
+		os.humans.max = {
+			os = {
+				extraGroups = [
+					"wheel"
+					"docker"
+					"dialout"
+				];
 			};
-			programs.fish.enable = true;
+			hm = {
+				imports = [
+					config.hm
+					config.users.max
+				];
+				profiles = {
+					gui = true;
+					games = true;
+					social = true;
+				};
+				programs.fish.enable = true;
+			};
 		};
 	};
 }

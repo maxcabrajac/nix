@@ -4,7 +4,7 @@
 	in
 		{ pkgs, ... }: {
 			imports = [
-				config.user.max
+				config.resolvedAspects.base.users.max
 			];
 			targets.genericLinux = enable;
 			terminal = enable;

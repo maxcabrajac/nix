@@ -1,5 +1,5 @@
 { lib, ... }: {
-	user.max = { withSystem, ... }: let
+	aspects.base.users.max = { withSystem, ... }: let
 		editor = withSystem.packages.nvf-max;
 		bin = lib.getExe editor;
 	in {

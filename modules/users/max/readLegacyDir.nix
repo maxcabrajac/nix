@@ -1,3 +1,3 @@
 { inputs, ... }: {
-	user.max = inputs.import-tree ./_legacy;
+	aspects.base.users.max = inputs.import-tree ./_legacy;
 }
