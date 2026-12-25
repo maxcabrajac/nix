@@ -1,5 +1,5 @@
 {
-	user.helo = { pkgs, ... }: {
+	aspects.base.users.helo = { pkgs, ... }: {
 		programs.firefox.enable = true;
 		home.packages = with pkgs; [
 			kitty

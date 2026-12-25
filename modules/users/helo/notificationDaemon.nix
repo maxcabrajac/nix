@@ -1,3 +1,3 @@
 {
-	user.helo.services.mako.enable = true;
+	aspects.base.users.helo.services.mako.enable = true;
 }

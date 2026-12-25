@@ -1,5 +1,5 @@
 {
-	user.helo.programs.git = {
+	aspects.base.users.helo.programs.git = {
 		enable = true;
 		settings = {
 			alias = {

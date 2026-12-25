@@ -1,5 +1,5 @@
 {
-	user.helo = { pkgs, ... }: {
+	aspects.base.users.helo = { pkgs, ... }: {
 		home.packages = with pkgs; [
 			discord
 			telegram-desktop

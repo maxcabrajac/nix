@@ -1,5 +1,5 @@
 {
-	user.helo = { config, ... }: let
+	aspects.base.users.helo = { config, ... }: let
 		inherit (config.lib.stylix) colors;
 	in {
 		programs.niri = {

@@ -1,5 +1,5 @@
 { inputs, ... }: {
-	user.helo = { pkgs, ... }: {
+	aspects.base.users.helo = { pkgs, ... }: {
 		imports = [ inputs.stylix.homeModules.stylix ];
 
 		stylix = {

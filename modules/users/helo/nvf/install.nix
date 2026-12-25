@@ -1,5 +1,5 @@
 { inputs, config, ... }: {
-	user.helo = {
+	aspects.base.users.helo = {
 		imports = [ inputs.nvf.homeModules.nvf ];
 		programs.nvf = {
 			enable = true;

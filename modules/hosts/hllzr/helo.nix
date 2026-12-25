@@ -1,13 +1,18 @@
-{ config, ... }: {
-	aspects.hllzr.os.humans.hellohelo = {
-		os = {
-			extraGroups = [
-				"wheel"
-				"docker"
-				"dialout"
+{
+	aspects.hllzr = { config, ... }: {
+		os.humans.hellohelo = {
+			os = {
+				extraGroups = [
+					"wheel"
+					"docker"
+					"dialout"
+				];
+			};
+			hm.imports = [
+				config.hm
+				config.users.helo
 			];
 		};
-		hm.imports = [ config.user.helo ];
 	};
 }
 

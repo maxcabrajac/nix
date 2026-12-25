@@ -1,5 +1,5 @@
 {
-	user.helo = {
+	aspects.base.users.helo = {
 		programs.waybar = {
 			enable = true;
 			systemd.enable = true;

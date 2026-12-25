@@ -1,5 +1,5 @@
 {
-	user.helo = { config, lib, ... }: lib.mkIf config.programs.niri.enable {
+	aspects.base.users.helo = { config, lib, ... }: lib.mkIf config.programs.niri.enable {
 		global.keybinds = {
 			M-Space.pkg = config.programs.walker.package;
 		};

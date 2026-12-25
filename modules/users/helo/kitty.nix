@@ -1,5 +1,5 @@
 {
-	user.helo = { pkgs, config, ... }: {
+	aspects.base.users.helo = { pkgs, config, ... }: {
 		terminal.package = pkgs.kitty;
 		global.keybinds = {
 			M-Return = {
