@@ -15,6 +15,10 @@ in {
 			type = t.lazyAttrsOf <| t.deferredModuleWith {
 				staticModules = [ config.aspectType ];
 			};
+			apply = lib.mapAttrs (key: m: {
+				inherit key;
+				imports = [m];
+			});
 		};
 
 		resolvedAspects = lib.mkOption {
