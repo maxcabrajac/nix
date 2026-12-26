@@ -49,17 +49,25 @@ in {
 					imports = [m];
 				};
 
-				type = t.deferredModule;
+				typeWith = static: t.deferredModuleWith {
+					staticModules = [static];
+				};
+				type = typeWith {};
+
 				apply = applyWith "";
 				default = {};
 
-				option = lib.mkOption {
-					inherit type apply default;
+				optionWith = static: lib.mkOption {
+					type = typeWith static;
+					inherit apply default;
 				};
-				optionAttrs = lib.mkOption {
-					type = t.lazyAttrsOf type;
+				option = optionWith {};
+
+				optionAttrsWith = static: lib.mkOption {
+					type = t.lazyAttrsOf <| typeWith static;
 					apply = lib.mapAttrs applyWith;
 				};
+				optionAttrs = optionAttrsWith {};
 			};
 		};
 	};
