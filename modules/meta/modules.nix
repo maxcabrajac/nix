@@ -13,8 +13,4 @@ in {
 			config.flake.${name} = config.${name};
 		})
 		|> lib.attrValues;
-	# Import into legacy build system
-	config.flake = {
-		nixosModules = config.os;
-	};
 }
