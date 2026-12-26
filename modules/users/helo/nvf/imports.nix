@@ -1,5 +1,7 @@
-{ config, ... }: {
-	nvf.helo.imports = [
-		config.resolvedAspects.base.nvfDefaults
-	];
+{
+	aspects.base = { config, ... }: {
+		nvf.helo.imports = [
+			config.nvfDefaults
+		];
+	};
 }
