@@ -47,10 +47,10 @@ in {
 				timeout = lib.mkDefault <| 8 * 60;
 				command = "${loginctl} lock-session";
 			};
-			suspend-then-hibernate = {
-				timeout = lib.mkDefault <| 15 * 60;
-				command = "${systemctl} suspend-then-hibernate";
-			};
+			# suspend-then-hibernate = {
+			# 	timeout = lib.mkDefault <| 15 * 60;
+			# 	command = "${systemctl} suspend-then-hibernate";
+			# };
 		};
 	};
 }
