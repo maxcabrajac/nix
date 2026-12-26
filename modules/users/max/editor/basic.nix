@@ -1,5 +1,5 @@
 { lib, inputs, ... }: {
-	nvf.max.vim = {
+	aspects.base.nvf.max.vim = {
 		lsp = {
 			trouble.enable = true;
 			mappings = {

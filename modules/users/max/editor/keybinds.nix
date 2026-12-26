@@ -1,5 +1,5 @@
 { lib, ... }: {
-	nvf.max = let
+	aspects.base.nvf.max = let
 		noremap = mode: key: action: {
 			inherit mode key action;
 			noremap = true;

@@ -1,3 +1,5 @@
-{ config, ... }: {
-	nvf.max.imports = [ config.resolvedAspects.base.nvfDefaults ];
+{
+	aspects.base = { config, ... }: {
+		nvf.max.imports = [ config.nvfDefaults ];
+	};
 }
