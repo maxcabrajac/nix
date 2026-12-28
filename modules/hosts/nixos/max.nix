@@ -10,7 +10,6 @@
 			};
 			hm = {
 				imports = [
-					config.hm
 					config.users.max
 				];
 				profiles = {

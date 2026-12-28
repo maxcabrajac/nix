@@ -9,7 +9,6 @@
 				];
 			};
 			hm.imports = [
-				config.hm
 				config.users.helo
 			];
 		};

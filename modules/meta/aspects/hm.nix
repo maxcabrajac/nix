@@ -1,8 +1,8 @@
 {
-	aspectType = { mkModule, ... }: {
+	aspectType = { mkModule, config, ... }: {
 		options = {
 			hm = mkModule.option "hm";
-			users = mkModule.optionAttrs "users";
+			users = mkModule.optionAttrsWith "users" config.hm;
 		};
 	};
 }
