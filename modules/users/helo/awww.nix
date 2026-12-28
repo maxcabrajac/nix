@@ -7,4 +7,7 @@
 			|> pkgs.linkFarm "wallpaper-dir"
 		;
 	};
+
+	# high fps causes lag
+	aspects.hllzr.users.helo.services.awww.rngLoop.fps = 15;
 }
