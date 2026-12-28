@@ -6,6 +6,7 @@
 			lf
 			nh
 			pavucontrol
+			archipelago
 		];
 	};
 }
