@@ -17,16 +17,14 @@ in {
 			nvf = mkModule.optionAttrs;
 		};
 
-		config = {
-			nvfPackages = config.nvf
-				|> lib.mapAttrs (_: m: { pkgs }:
-					lib.makeOverridable inputs.nvf.lib.neovimConfiguration {
-						pkgs = pkgs;
-						modules = [ m ];
-					} |> (x: x.neovim // { nvfRaw = x; })
-				)
-			;
-		};
+		config.nvfPackages = config.nvf
+			|> lib.mapAttrs (_: m: { pkgs }:
+				lib.makeOverridable inputs.nvf.lib.neovimConfiguration {
+					pkgs = pkgs;
+					modules = [ m ];
+				} |> (x: x.neovim // { nvfRaw = x; })
+			)
+		;
 	};
 
 	packages =
