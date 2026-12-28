@@ -22,6 +22,7 @@
 				sops
 				jq
 				age
+				hostname
 			];
 			commands = namedList (injectKeys "category" {
 				"[OS]" = {
@@ -42,8 +43,7 @@
 				"[HM]" = {
 					hm-switch.command = ''
 						SYSTEM=$(nix eval --impure --raw --expr 'builtins.currentSystem')
-						NAME=''${1-''${HOME_MANAGER_STANDALONE_NAME-''${USER}}}
-						nh home switch $PRJ_ROOT -a -c "''${SYSTEM}-''${NAME}"
+						nh home switch $PRJ_ROOT -a -c "''${SYSTEM}-''${HM_ASPECT:-''$(hostname)}-''${USER}"
 					'';
 				};
 				"[general commands]" = {
@@ -92,5 +92,9 @@
 				};
 			});
 		};
+	};
+
+	aspects.base = { name, ... }: {
+		hmStandalone.home.sessionVariables.HM_ASPECT = name;
 	};
 }
