@@ -7,8 +7,10 @@
 			settings = {
 				input = {
 					keyboard = {
+						# TODO: create hm.xkb to manage XKB_DEFAULT_{LAYOUT,VARIANT} variables and remove it from here
 						xkb = {
-							layout = "us";
+							layout = "us,us";
+							variant = ",colemak";
 						};
 						numlock = true;
 					};
@@ -104,6 +106,8 @@
 
 					"Mod+F".action.toggle-window-floating = {};
 					"Mod+Shift+F".action.switch-focus-between-floating-and-tiling = {};
+
+					"Mod+F1".action.switch-layout = "next";
 
 					"Print".action.screenshot = {};
 				};
