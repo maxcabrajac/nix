@@ -1,11 +1,8 @@
-{ config, ... }: {
-	user."maximilian.cabrajac" = let
+{
+	aspects.work.users.max = let
 		enable = { enable = true; };
 	in
 		{ pkgs, ... }: {
-			imports = [
-				config.resolvedAspects.base.users.max
-			];
 			targets.genericLinux = enable;
 			terminal = enable;
 			programs = {
@@ -41,7 +38,6 @@
 
 				shellAliases.ghi = "ggh inloco";
 				sessionPath = [ "$HOME/.local/bin" ];
-
 			};
 
 			# Work ssh keys are managed manually
