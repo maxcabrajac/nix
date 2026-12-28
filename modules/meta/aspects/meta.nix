@@ -44,8 +44,8 @@ in {
 
 		aspectType = { name, ... }: {
 			_module.args.mkModule = rec {
-				applyWith = key: m: {
-					key = ":${name}:${key}:";
+				applyWith = optName: key: m: {
+					key = "${name}:${optName}:${key}";
 					imports = [m];
 				};
 
@@ -54,20 +54,21 @@ in {
 				};
 				type = typeWith {};
 
-				apply = applyWith "";
+				apply = lib.flip applyWith "";
 				default = {};
 
-				optionWith = static: lib.mkOption {
+				optionWith = optName: static: lib.mkOption {
 					type = typeWith static;
-					inherit apply default;
+					apply = apply optName;
+					inherit default;
 				};
-				option = optionWith {};
+				option = lib.flip optionWith {};
 
-				optionAttrsWith = static: lib.mkOption {
+				optionAttrsWith = optName: static: lib.mkOption {
 					type = t.lazyAttrsOf <| typeWith static;
-					apply = lib.mapAttrs applyWith;
+					apply = lib.mapAttrs (applyWith optName);
 				};
-				optionAttrs = optionAttrsWith {};
+				optionAttrs = lib.flip optionAttrsWith {};
 			};
 		};
 	};

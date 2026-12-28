@@ -13,8 +13,8 @@ in {
 				readOnly = true;
 			};
 
-			nvfDefaults = mkModule.option;
-			nvf = mkModule.optionAttrs;
+			nvfDefaults = mkModule.option "nvfD";
+			nvf = mkModule.optionAttrs "nvf";
 		};
 
 		config.nvfPackages = config.nvf

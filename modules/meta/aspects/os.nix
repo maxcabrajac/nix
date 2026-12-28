@@ -5,7 +5,7 @@
 				type = lib.types.bool;
 				default = false;
 			};
-			os = mkModule.option;
+			os = mkModule.option "os";
 		};
 	};
 
